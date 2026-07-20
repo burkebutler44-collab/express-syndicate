@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://d3so2xg2hiejy"]
+
+[ext_resource type="Script" uid="uid://c5ex88nijtdcr" path="res://scripts/terminal-menu.gd" id="2_ivsr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r08kc"]
+size = Vector2(3000, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ivsr7"]
+size = Vector2(10, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhwr3"]
+size = Vector2(3000, 5)
+
+[node name="Mission1" type="Node2D" unique_id=670479543]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1094721089]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1783727989]
+shape = SubResource("RectangleShape2D_r08kc")
+disabled = true
+
+[node name="FloorPoly" type="Polygon2D" parent="Floor" unique_id=950437307]
+color = Color(0.13333334, 0.1254902, 0.12941177, 1)
+polygon = PackedVector2Array(-1500, -250, -1500, 250, 1500, 250, 1500, -250)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1174084900]
+position = Vector2(-1500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1102782663]
+shape = SubResource("RectangleShape2D_ivsr7")
+
+[node name="Polygon2D" type="Polygon2D" parent="LeftWall" unique_id=974181530]
+color = Color(0.2509804, 0.76862746, 0.91764706, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=503222791]
+position = Vector2(1500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1111422658]
+shape = SubResource("RectangleShape2D_ivsr7")
+
+[node name="Polygon2D" type="Polygon2D" parent="RightWall" unique_id=1458075553]
+color = Color(0.2509804, 0.76862746, 0.91764706, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="P1Spawn" type="Marker2D" parent="." unique_id=379962078]
+position = Vector2(-1352, -60)
+
+[node name="P2Spawn" type="Marker2D" parent="." unique_id=1012808496]
+position = Vector2(-1346, 117)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1962903972]
+zoom = Vector2(1.2, 1.2)
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1975278151]
+position = Vector2(0, 250)
+
+[node name="Polygon2D" type="Polygon2D" parent="BottomWall" unique_id=560420772]
+color = Color(0.25290626, 0.7685816, 0.9171355, 1)
+polygon = PackedVector2Array(-1500, 0, 1500, 0, 1500, 5, -1500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1660650634]
+shape = SubResource("RectangleShape2D_rhwr3")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=941146486]
+position = Vector2(0, -250)
+
+[node name="Polygon2D" type="Polygon2D" parent="TopWall" unique_id=536137409]
+color = Color(0.25290626, 0.7685816, 0.9171355, 1)
+polygon = PackedVector2Array(-1500, 0, 1500, 0, 1500, 5, -1500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=218700471]
+shape = SubResource("RectangleShape2D_rhwr3")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1997981117]
+
+[node name="TerminalMenu" type="Panel" parent="UI" unique_id=2065532050]
+visible = false
+top_level = true
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ivsr7")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/TerminalMenu" unique_id=1384780645]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.5
+offset_top = -81.5
+offset_right = 78.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/TerminalMenu/MarginContainer" unique_id=926235087]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=1333647140]
+layout_mode = 2
+text = "Hello There"
+
+[node name="Mission1Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=2118044930]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.85882354, 0.94509804, 1)
+text = "High Risk Mission 1"
+
+[node name="Mission2Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=131464461]
+layout_mode = 2
+text = "High Risk Mission 2"
+
+[node name="Mission3Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=1101583113]
+layout_mode = 2
+text = "High Risk Mission 3"
+
+[node name="CloseButton" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=946125214]
+layout_mode = 2
+text = "Close"

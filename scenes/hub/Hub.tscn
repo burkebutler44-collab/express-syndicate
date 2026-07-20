@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://cu8knyv3wwbl6"]
+
+[ext_resource type="Script" uid="uid://bcgj3dfnlf8nv" path="res://scripts/hub.gd" id="1_8mbd6"]
+[ext_resource type="PackedScene" uid="uid://gg0838guhbtg" path="res://scenes/Player.tscn" id="2_wi61l"]
+[ext_resource type="Script" uid="uid://b56icx1l6n73d" path="res://scripts/terminal.gd" id="3_4qglb"]
+[ext_resource type="Script" uid="uid://c5ex88nijtdcr" path="res://scripts/terminal-menu.gd" id="4_7f5op"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57s14"]
+size = Vector2(1000, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mbd6"]
+size = Vector2(10, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi61l"]
+size = Vector2(1000, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qglb"]
+size = Vector2(50, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7f5op"]
+size = Vector2(100, 100)
+
+[node name="Hub" type="Node2D" unique_id=771543397]
+script = ExtResource("1_8mbd6")
+player_scene = ExtResource("2_wi61l")
+p1_spawn_path = NodePath("P1Spawn")
+p2_spawn_path = NodePath("P2Spawn")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1781743806]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=603455879]
+shape = SubResource("RectangleShape2D_57s14")
+disabled = true
+
+[node name="FloorPoly" type="Polygon2D" parent="Floor" unique_id=192449755]
+color = Color(0.13333334, 0.1254902, 0.12941177, 1)
+polygon = PackedVector2Array(-500, -250, -500, 250, 500, 250, 500, -250)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1465826105]
+position = Vector2(-500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1393954151]
+shape = SubResource("RectangleShape2D_8mbd6")
+
+[node name="Polygon2D" type="Polygon2D" parent="LeftWall" unique_id=293558565]
+color = Color(0.2509804, 0.76862746, 0.91764706, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=505489577]
+position = Vector2(500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1055969366]
+shape = SubResource("RectangleShape2D_8mbd6")
+
+[node name="Polygon2D" type="Polygon2D" parent="RightWall" unique_id=1343311295]
+color = Color(0.2509804, 0.76862746, 0.91764706, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="P1Spawn" type="Marker2D" parent="." unique_id=2138701197]
+position = Vector2(-60, 0)
+
+[node name="P2Spawn" type="Marker2D" parent="." unique_id=1291743218]
+position = Vector2(80, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=523852148]
+zoom = Vector2(1.2, 1.2)
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1083971155]
+position = Vector2(0, 250)
+
+[node name="Polygon2D" type="Polygon2D" parent="BottomWall" unique_id=1249746356]
+color = Color(0.25290626, 0.7685816, 0.9171355, 1)
+polygon = PackedVector2Array(-500, 0, 500, 0, 500, 5, -500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1773843055]
+shape = SubResource("RectangleShape2D_wi61l")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=954809112]
+position = Vector2(0, -250)
+
+[node name="Polygon2D" type="Polygon2D" parent="TopWall" unique_id=798698251]
+color = Color(0.25290626, 0.7685816, 0.9171355, 1)
+polygon = PackedVector2Array(-500, 0, 500, 0, 500, 5, -500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=687017790]
+shape = SubResource("RectangleShape2D_wi61l")
+
+[node name="Terminal" type="Node2D" parent="." unique_id=1535759073]
+position = Vector2(250, 200)
+script = ExtResource("3_4qglb")
+prompt_path = NodePath("Prompt")
+area_path = NodePath("InteractArea")
+menu_path = NodePath("../UI/TerminalMenu")
+
+[node name="Body" type="StaticBody2D" parent="Terminal" unique_id=947808600]
+rotation = 0.017453292
+
+[node name="Polygon2D" type="Polygon2D" parent="Terminal/Body" unique_id=772774088]
+color = Color(1, 1, 0.4117647, 1)
+polygon = PackedVector2Array(-25, -10, -25, 10, 25, 10, 25, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terminal/Body" unique_id=2087127229]
+shape = SubResource("RectangleShape2D_4qglb")
+
+[node name="InteractArea" type="Area2D" parent="Terminal" unique_id=367269035]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terminal/InteractArea" unique_id=645433754]
+shape = SubResource("RectangleShape2D_7f5op")
+
+[node name="Prompt" type="Label" parent="Terminal" unique_id=411431225]
+offset_left = -103.0
+offset_top = -106.0
+offset_right = 102.0
+offset_bottom = -83.0
+text = "Press 'E' To Open Terminal"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=829910831]
+
+[node name="TerminalMenu" type="Panel" parent="UI" unique_id=218573206]
+visible = false
+top_level = true
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_7f5op")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/TerminalMenu" unique_id=1587955803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.5
+offset_top = -81.5
+offset_right = 78.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/TerminalMenu/MarginContainer" unique_id=929712929]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=2049844557]
+layout_mode = 2
+text = "Hello There"
+
+[node name="Mission1Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=295632570]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.85882354, 0.94509804, 1)
+text = "High Risk Mission 1"
+
+[node name="Mission2Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=1949272547]
+layout_mode = 2
+text = "High Risk Mission 2"
+
+[node name="Mission3Button" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=1271545175]
+layout_mode = 2
+text = "High Risk Mission 3"
+
+[node name="CloseButton" type="Button" parent="UI/TerminalMenu/MarginContainer/VBoxContainer" unique_id=644511836]
+layout_mode = 2
+text = "Close"

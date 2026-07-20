@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bf5yn6re4gtdl"]
+
+[ext_resource type="PackedScene" uid="uid://d0fv4bolq4jpf" path="res://scenes/LevelTemplate.tscn" id="1_bava1"]
+[ext_resource type="Script" uid="uid://v6m55230xpa4" path="res://scripts/missions/mission1.gd" id="2_8rify"]
+[ext_resource type="PackedScene" uid="uid://gg0838guhbtg" path="res://scenes/Player.tscn" id="3_s403m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bava1"]
+size = Vector2(3000, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8rify"]
+size = Vector2(10, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s403m"]
+size = Vector2(3000, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvpql"]
+size = Vector2(100, 500)
+
+[node name="Mission1" unique_id=881710711 instance=ExtResource("1_bava1")]
+script = ExtResource("2_8rify")
+scroll_speed = 100.0
+player_scene = ExtResource("3_s403m")
+
+[node name="Floor" type="StaticBody2D" parent="World/Geometry/GroundLayer" parent_id_path=PackedInt32Array(1215207134) index="0" unique_id=1509684581]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Geometry/GroundLayer/Floor" index="0" unique_id=541028223]
+shape = SubResource("RectangleShape2D_bava1")
+disabled = true
+
+[node name="FloorPoly" type="Polygon2D" parent="World/Geometry/GroundLayer/Floor" index="1" unique_id=209723330]
+color = Color(0.13333334, 0.1254902, 0.12941177, 1)
+polygon = PackedVector2Array(-1500, -250, -1500, 250, 1500, 250, 1500, -250)
+
+[node name="LeftWall" type="StaticBody2D" parent="World/Geometry/WallLayer" parent_id_path=PackedInt32Array(428718549) index="0" unique_id=840701185]
+position = Vector2(-1500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Geometry/WallLayer/LeftWall" index="0" unique_id=1826272985]
+shape = SubResource("RectangleShape2D_8rify")
+
+[node name="Polygon2D" type="Polygon2D" parent="World/Geometry/WallLayer/LeftWall" index="1" unique_id=306094916]
+color = Color(0.2509804, 0.76862746, 0.3882353, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="RightWall" type="StaticBody2D" parent="World/Geometry/WallLayer" parent_id_path=PackedInt32Array(428718549) index="1" unique_id=1814368504]
+position = Vector2(1500, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Geometry/WallLayer/RightWall" index="0" unique_id=452021804]
+shape = SubResource("RectangleShape2D_8rify")
+
+[node name="Polygon2D" type="Polygon2D" parent="World/Geometry/WallLayer/RightWall" index="1" unique_id=1937133025]
+color = Color(0.2509804, 0.76862746, 0.3882353, 1)
+polygon = PackedVector2Array(5, -250, 5, 250, -5, 250, -5, -250)
+
+[node name="BottomWall" type="StaticBody2D" parent="World/Geometry/WallLayer" parent_id_path=PackedInt32Array(428718549) index="2" unique_id=1321216477]
+position = Vector2(0, 250)
+
+[node name="Polygon2D" type="Polygon2D" parent="World/Geometry/WallLayer/BottomWall" index="0" unique_id=580721492]
+color = Color(0.2509804, 0.76862746, 0.3882353, 1)
+polygon = PackedVector2Array(-1500, 0, 1500, 0, 1500, 5, -1500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Geometry/WallLayer/BottomWall" index="1" unique_id=250025652]
+shape = SubResource("RectangleShape2D_s403m")
+
+[node name="TopWall" type="StaticBody2D" parent="World/Geometry/WallLayer" parent_id_path=PackedInt32Array(428718549) index="3" unique_id=737403678]
+position = Vector2(0, -250)
+
+[node name="Polygon2D" type="Polygon2D" parent="World/Geometry/WallLayer/TopWall" index="0" unique_id=1405567198]
+color = Color(0.2509804, 0.76862746, 0.3882353, 1)
+polygon = PackedVector2Array(-1500, 0, 1500, 0, 1500, 5, -1500, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Geometry/WallLayer/TopWall" index="1" unique_id=220762313]
+shape = SubResource("RectangleShape2D_s403m")
+
+[node name="P1Spawn" type="Marker2D" parent="World/SpawnPoints" parent_id_path=PackedInt32Array(1781874212) index="0" unique_id=142441655]
+position = Vector2(-1383, -79)
+
+[node name="P2Spawn" type="Marker2D" parent="World/SpawnPoints" parent_id_path=PackedInt32Array(1781874212) index="1" unique_id=1630856140]
+position = Vector2(-1390, 40)
+
+[node name="FinishLine" type="Area2D" parent="World/Triggers" parent_id_path=PackedInt32Array(820834591) index="0" unique_id=1097094253]
+position = Vector2(1250, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Triggers/FinishLine" index="0" unique_id=1764640209]
+shape = SubResource("RectangleShape2D_uvpql")
+
+[node name="Camera2D" parent="CameraRig" parent_id_path=PackedInt32Array(1776576643) index="0" unique_id=1060093448]
+position = Vector2(-1150, 0)
+
+[connection signal="body_entered" from="World/Triggers/FinishLine" to="." method="_on_finish_line_body_entered"]
